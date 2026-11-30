@@ -1753,6 +1753,12 @@ class Student extends Controller
 	function photoupload(){
 		
 		$filename = basename($_FILES['uploadfile']['name']); 
+		$ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+		$allowed = array('jpg', 'jpeg', 'png', 'gif');
+		if(!in_array($ext, $allowed, true)){
+			echo 'error';
+			return;
+		}
 		$time = time();
 		$uploaddir = './images/photos/big/';
 		$file = $uploaddir.$time.'_'.$filename; //=========add time stamp with image file name=========================
